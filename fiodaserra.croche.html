@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fio da Serra | Trabalhos em croché</title>
+<meta name="description" content="Peças em croché feitas à mão.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--fundo:#f3f5f2;--cartao:#fff;--texto:#17261f;--suave:#526359;--destaque:#a3285a;--sobre:#fff;--bloco:#1f4a3a;--sobrebloco:#f3f5f2}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--fundo:#101814;--cartao:#19241e;--texto:#e8efe9;--suave:#a5b5ab;--destaque:#f08cb4;--sobre:#2a0d19;--bloco:#1d3a2f;--sobrebloco:#e8efe9}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--texto);font:1.05rem/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,5vw,3rem)}
+.largura{max-width:70rem;margin:auto;padding:0 1.25rem}
+nav{position:sticky;top:0;z-index:2;background:var(--fundo)}
+nav .largura{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:.9rem;padding-bottom:.9rem}
+nav a{color:var(--texto);text-decoration:none;font-weight:600;margin-left:1.25rem}
+nav strong{font:800 1.3rem 'Bricolage Grotesque',system-ui;color:var(--destaque)}
+.topo{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center;padding-top:3rem;padding-bottom:5rem}
+h1{font-size:clamp(3.2rem,9vw,6.5rem);font-weight:800}
+.topo p{color:var(--suave);font-size:1.25rem;max-width:28rem}
+.mosaico{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;transform:rotate(4deg)}
+svg{display:block;width:100%;height:100%}
+.botao{display:inline-block;border:0;background:var(--destaque);color:var(--sobre);padding:.85rem 1.6rem;border-radius:999px;font:600 1rem Figtree,system-ui;text-decoration:none;cursor:pointer}
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0}
+.filtros button{background:none;border:1.5px solid var(--suave);color:var(--texto);padding:.45rem 1.1rem;border-radius:999px;font:inherit;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--texto);border-color:var(--texto);color:var(--fundo)}
+#galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:2rem 1.5rem;padding-bottom:5rem}
+.peca{background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.foto{display:block;aspect-ratio:4/5;border-radius:1.25rem;overflow:hidden;background:var(--cartao);position:relative}
+.foto img,.foto svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.peca:hover img,.peca:hover svg{transform:scale(1.05)}
+.peca h3{margin-top:.8rem;font-size:1.3rem}
+.peca small{color:var(--suave);font-size:.95rem}
+.bloco{background:var(--bloco);color:var(--sobrebloco);padding:4.5rem 0;text-align:center}
+.bloco p{max-width:32rem;margin:1rem auto 2rem}
+.bloco .botao{background:var(--sobrebloco);color:var(--bloco)}
+dialog{border:0;border-radius:1.25rem;padding:1rem;width:min(34rem,92vw);background:var(--cartao);color:var(--texto)}
+dialog::backdrop{background:rgb(0 0 0/.75)}
+dialog img{width:100%;max-height:60vh;object-fit:contain}
+:focus-visible{outline:3px solid var(--destaque);outline-offset:3px}
+footer{padding:2rem 0;color:var(--suave);text-align:center}
+@media (max-width:46rem){.topo{grid-template-columns:1fr;padding-top:1.5rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="largura"><strong>Fio da Serra</strong><span><a href="#trabalhos">Trabalhos</a><a href="#contacto">Contacto</a></span></div></nav>
+<header class="largura topo">
+  <div>
+    <h1>Feito ponto a ponto.</h1>
+    <p>Peças em croché feitas à mão, com calma e com cor.</p>
+    <a class="botao" href="#trabalhos">Ver trabalhos</a>
+  </div>
+  <div class="mosaico" id="mosaico" aria-hidden="true"></div>
+</header>
+<main class="largura" id="trabalhos">
+  <h2>Trabalhos</h2>
+  <div class="filtros" id="filtros"></div>
+  <div id="galeria"></div>
+</main>
+<section class="bloco" id="contacto"><div class="largura">
+  <h2>Gostou de alguma peça?</h2>
+  <p>Envie um email a dizer qual foi. Respondemos assim que possível.</p>
+  <a class="botao" id="email">Enviar email</a>
+</div></section>
+<footer>Fio da Serra</footer>
+<dialog id="janela">
+  <img id="grande" alt="">
+  <h3 id="titulo"></h3><p id="descricao"></p>
+  <a class="botao" id="pedir">Perguntar por esta peça</a>
+  <form method="dialog" style="display:inline"><button class="botao">Fechar</button></form>
+</dialog>
+<script>
+// 1) PÕE AQUI O EMAIL CRIADO PARA O SITE
+const EMAIL = "exemplo@exemplo.com";
+
+// 2) UMA LINHA POR TRABALHO. A categoria cria os botões de filtro sozinha.
+const trabalhos = [
+  { foto: "fotos/foto1.jpg", nome: "Manta", categoria: "Casa", texto: "Descrição curta." },
+  { foto: "fotos/foto2.jpg", nome: "Mala", categoria: "Acessórios", texto: "Descrição curta." },
+  { foto: "fotos/foto3.jpg", nome: "Gorro", categoria: "Acessórios", texto: "Descrição curta." },
+  { foto: "fotos/foto4.jpg", nome: "Naperon", categoria: "Casa", texto: "Descrição curta." },
+];
+
+const cores = ["#a3285a","#1f4a3a","#e8a33d","#3d6fa5","#d9668f","#7a9e6b"];
+// desenha um quadrado de croché
+function quadrado(n){
+  let s = `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="${cores[n%6]}"/>`;
+  [84,62,40,18].forEach((t,i) => {
+    s += `<rect x="${50-t/2}" y="${50-t/2}" width="${t}" height="${t}" rx="${t/4}" fill="none" stroke="${cores[(n+i*2+1)%6]}" stroke-width="9" stroke-linecap="round" stroke-dasharray="3 10"/>`;
+  });
+  return s + "</svg>";
+}
+const $ = id => document.getElementById(id);
+for (let i = 0; i < 9; i++) $("mosaico").innerHTML += `<div>${quadrado(i)}</div>`;
+
+const mail = assunto => `mailto:${EMAIL}?subject=${encodeURIComponent(assunto)}`;
+$("email").href = mail("Fio da Serra");
+
+function mostrar(filtro){
+  $("galeria").innerHTML = "";
+  trabalhos.forEach((t,i) => {
+    if (filtro !== "Todos" && t.categoria !== filtro) return;
+    const b = document.createElement("button");
+    b.className = "peca";
+    b.innerHTML = `<span class="foto">${quadrado(i)}<img src="${t.foto}" alt="${t.nome}"></span><h3>${t.nome}</h3><small>${t.categoria}</small>`;
+    const img = b.querySelector("img");
+    img.onerror = () => img.remove();
+    b.onclick = () => {
+      $("grande").hidden = !img.isConnected;
+      $("grande").src = t.foto; $("grande").alt = t.nome;
+      $("titulo").textContent = t.nome;
+      $("descricao").textContent = t.texto;
+      $("pedir").href = mail("Fio da Serra: " + t.nome);
+      $("janela").showModal();
+    };
+    $("galeria").append(b);
+  });
+}
+["Todos", ...new Set(trabalhos.map(t => t.categoria))].forEach(c => {
+  const b = document.createElement("button");
+  b.textContent = c;
+  b.setAttribute("aria-pressed", c === "Todos");
+  b.onclick = () => {
+    for (const x of $("filtros").children) x.setAttribute("aria-pressed", x === b);
+    mostrar(c);
+  };
+  $("filtros").append(b);
+});
+mostrar("Todos");
+</script>
+</body>
+</html>
